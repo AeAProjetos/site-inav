@@ -637,7 +637,13 @@ function ProjetosPage() {
             highlight="contam a nossa história"
             align="center"
           />
-          <motion.div variants={fadeUp} {...revealOnScroll} className="mt-12">
+          <motion.div variants={fadeUp} {...revealOnScroll} className="relative mt-12">
+            {/* Arbusto saindo de trás do canto de baixo do carrossel. Espelhado, para o
+                caracol ficar do lado de fora do cartão. */}
+            <Cena
+              nome="caracol-no-arbusto"
+              className="-bottom-3 -left-12 w-28 -scale-x-100 lg:hidden xl:block"
+            />
             <CarrosselTrajetoria momentos={momentos} rotulo="Trajetória do INAV em oito momentos" />
           </motion.div>
         </div>
@@ -651,7 +657,12 @@ function ProjetosPage() {
         />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Galeria" title="26 anos" highlight="em imagens" align="center" />
-          <div className="mt-12">
+          <div className="relative mt-12">
+            {/* Árvore com passarinho espiando por trás do canto de cima da galeria. */}
+            <Cena
+              nome="passarinho-na-arvore"
+              className="-right-10 -top-24 w-24 lg:hidden xl:block"
+            />
             <GaleriaAnos fotos={galeria} />
           </div>
         </div>
@@ -665,6 +676,15 @@ function ProjetosPage() {
         <Ilustracao
           nome="libelula"
           className="absolute right-[6%] top-16 -z-10 hidden w-14 xl:block"
+        />
+        {/* A seção é longa: dois bichinhos voando nas laterais, no meio e mais embaixo. */}
+        <Ilustracao
+          nome="passarinho"
+          className="absolute left-[2%] top-[38%] -z-10 hidden w-12 xl:block"
+        />
+        <Ilustracao
+          nome="abelha"
+          className="absolute right-[2%] top-[70%] -z-10 hidden w-11 rotate-6 xl:block"
         />
         <Canteiro itens={["margarida-azul", "capim", "margarida-laranja"]} className="left-[3%]" />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -725,64 +745,71 @@ function ProjetosPage() {
             align="center"
             className="max-w-3xl"
           />
-          <motion.ul
-            variants={stagger}
-            {...revealOnScroll}
-            className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-          >
-            {livros.map((livro) => (
-              <motion.li
-                key={livro.arquivo}
-                variants={fadeUp}
-                className="flex flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-soft"
-              >
-                {/* absolute: a capa em pé (5 anos) não estica o cartão além do 4:3. */}
-                <div className="relative aspect-[4/3] border-b border-border bg-surface-tint">
-                  <img
-                    src={livro.capa}
-                    alt={`Capa do livro ${livro.titulo}`}
-                    loading="lazy"
-                    decoding="async"
-                    className="absolute inset-0 size-full object-contain"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <p className="font-display text-sm font-extrabold tracking-[0.04em] text-brand-green">
-                    {livro.ano}
-                  </p>
-                  <h3 className="mt-1 text-xl font-extrabold uppercase text-brand-blue-deep">
-                    {livro.titulo}
-                  </h3>
-                  <p className="mt-2 text-[0.95rem] leading-relaxed text-muted-foreground">
-                    {livro.texto}
-                  </p>
-                  <p className="mt-2 text-sm text-muted-foreground/80">{livro.paginas} páginas</p>
-                  <div className="mt-auto flex flex-wrap gap-2.5 pt-5">
-                    <a
-                      href={`/livros/${livro.arquivo}`}
-                      target="_blank"
-                      rel="noopener"
-                      className="inline-flex items-center rounded-full bg-brand-blue px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-white transition-colors duration-200 hover:bg-brand-blue-deep"
-                    >
-                      Ler online
-                      <span className="sr-only">: {livro.titulo}, abre em outra aba</span>
-                    </a>
-                    <a
-                      href={`/livros/${livro.arquivo}`}
-                      download
-                      className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-brand-blue-deep transition-colors duration-200 hover:border-brand-blue hover:text-brand-blue"
-                    >
-                      Baixar
-                      <span className="text-xs font-semibold normal-case tracking-normal text-muted-foreground">
-                        PDF, {livro.tamanho}
-                      </span>
-                      <span className="sr-only">: {livro.titulo}</span>
-                    </a>
+          <div className="relative mt-12">
+            {/* Flores nascendo atrás do primeiro livro: a base fica escondida pelo cartão. */}
+            <Canteiro
+              itens={["tulipa", "margarida-azul", "capim"]}
+              className="-top-12 bottom-auto left-10 lg:hidden xl:flex"
+            />
+            <motion.ul
+              variants={stagger}
+              {...revealOnScroll}
+              className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+            >
+              {livros.map((livro) => (
+                <motion.li
+                  key={livro.arquivo}
+                  variants={fadeUp}
+                  className="flex flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-soft"
+                >
+                  {/* absolute: a capa em pé (5 anos) não estica o cartão além do 4:3. */}
+                  <div className="relative aspect-[4/3] border-b border-border bg-surface-tint">
+                    <img
+                      src={livro.capa}
+                      alt={`Capa do livro ${livro.titulo}`}
+                      loading="lazy"
+                      decoding="async"
+                      className="absolute inset-0 size-full object-contain"
+                    />
                   </div>
-                </div>
-              </motion.li>
-            ))}
-          </motion.ul>
+                  <div className="flex flex-1 flex-col p-6">
+                    <p className="font-display text-sm font-extrabold tracking-[0.04em] text-brand-green">
+                      {livro.ano}
+                    </p>
+                    <h3 className="mt-1 text-xl font-extrabold uppercase text-brand-blue-deep">
+                      {livro.titulo}
+                    </h3>
+                    <p className="mt-2 text-[0.95rem] leading-relaxed text-muted-foreground">
+                      {livro.texto}
+                    </p>
+                    <p className="mt-2 text-sm text-muted-foreground/80">{livro.paginas} páginas</p>
+                    <div className="mt-auto flex flex-wrap gap-2.5 pt-5">
+                      <a
+                        href={`/livros/${livro.arquivo}`}
+                        target="_blank"
+                        rel="noopener"
+                        className="inline-flex items-center rounded-full bg-brand-blue px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-white transition-colors duration-200 hover:bg-brand-blue-deep"
+                      >
+                        Ler online
+                        <span className="sr-only">: {livro.titulo}, abre em outra aba</span>
+                      </a>
+                      <a
+                        href={`/livros/${livro.arquivo}`}
+                        download
+                        className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-bold uppercase tracking-wide text-brand-blue-deep transition-colors duration-200 hover:border-brand-blue hover:text-brand-blue"
+                      >
+                        Baixar
+                        <span className="text-xs font-semibold normal-case tracking-normal text-muted-foreground">
+                          PDF, {livro.tamanho}
+                        </span>
+                        <span className="sr-only">: {livro.titulo}</span>
+                      </a>
+                    </div>
+                  </div>
+                </motion.li>
+              ))}
+            </motion.ul>
+          </div>
         </div>
       </section>
     </>

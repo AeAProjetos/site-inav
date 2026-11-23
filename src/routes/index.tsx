@@ -120,7 +120,8 @@ Educação infantil, alimentação, acolhimento e desenvolvimento fazem parte de
       <section className="relative isolate overflow-hidden bg-background py-20 sm:py-28">
         <Ilustracao nome="passarinho" className="absolute left-[5%] top-14 -z-10 hidden w-14 xl:block" />
         <Canteiro itens={["margarida-laranja", "lagarta", "capim"]} className="left-[4%]" />
-        <Ilustracao nome="joaninha" className="absolute right-[6%] top-14 -z-10 hidden w-12 rotate-12 lg:block" />
+        {/* Embaixo, longe da joaninha do canteiro do bloco de cima (23/11/2026). */}
+        <Ilustracao nome="joaninha" className="absolute bottom-10 right-[6%] -z-10 hidden w-12 rotate-12 xl:block" />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Explore o instituto"

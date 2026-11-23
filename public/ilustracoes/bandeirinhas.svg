@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 72" width="800" height="144"><title>Bandeirinhas</title>
+<path d="M2 8 Q200 56 398 8" fill="none" stroke="#004580" stroke-width="2.500" stroke-linecap="round"/>
+<g stroke="#004580" stroke-width="2.500" stroke-linejoin="round">
+<polygon points="26.600,10.800 56.600,22.400 41.600,52.600" fill="#F36F21"/>
+<polygon points="66.200,19 96.200,27.800 81.200,59.400" fill="#0077C8"/>
+<polygon points="105.800,25.300 135.800,31.100 120.800,64.200" fill="#3EBD37"/>
+<polygon points="145.400,29.500 175.400,32.500 160.400,67" fill="#FFC83D"/>
+<polygon points="185,32 215,32 200,68" fill="#FF6442"/>
+<polygon points="224.600,32.500 254.600,29.500 239.600,67" fill="#84D43F"/>
+<polygon points="264.200,31.100 294.200,25.300 279.200,64.200" fill="#0077C8"/>
+<polygon points="303.800,27.800 333.800,19 318.800,59.400" fill="#F36F21"/>
+<polygon points="343.400,22.400 373.400,10.800 358.400,52.600" fill="#3EBD37"/>
+</g>
+</svg>

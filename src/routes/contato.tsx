@@ -27,7 +27,6 @@ import {
 import { ContactForm } from "@/components/ContactForm";
 import { PageHero } from "@/components/PageHero";
 import { SectionHeading } from "@/components/SectionHeading";
-import { Cena, Ilustracao } from "@/components/Ilustracao";
 import { ehSlugDeAssunto, type SlugDoAssunto } from "@/lib/contact-motivos";
 import { fadeUp, revealOnScroll, stagger } from "@/lib/motion-presets";
 import { aoClicar, rolarAte } from "@/lib/rolagem";
@@ -222,7 +221,6 @@ function ContatoPage() {
 
       {/* 02 — Canais de atendimento */}
       <section className="relative isolate overflow-hidden bg-background pb-20 pt-14 sm:pb-24 sm:pt-16">
-        <Cena nome="sol-e-nuvem" className="right-[6%] top-8 w-20 lg:hidden xl:block" />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Canais de atendimento"
@@ -276,11 +274,6 @@ function ContatoPage() {
 
       {/* 03 — Por assunto */}
       <section className="relative isolate overflow-hidden bg-surface-tint py-20 sm:py-24">
-        <Cena nome="duas-nuvens" className="left-[4%] top-12 w-32 lg:hidden xl:block" />
-        <Ilustracao
-          nome="joaninha"
-          className="absolute right-[6%] top-14 -z-10 hidden w-10 rotate-12 xl:block"
-        />
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Por assunto"
@@ -400,10 +393,6 @@ function ContatoPage() {
         tabIndex={-1}
         className="relative isolate scroll-mt-20 overflow-hidden bg-background py-20 focus:outline-none sm:py-24"
       >
-        <Ilustracao
-          nome="passarinho"
-          className="absolute left-[4%] top-6 -z-10 hidden w-14 xl:block"
-        />
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:px-8">
           <div>
             <SectionHeading
@@ -435,10 +424,6 @@ function ContatoPage() {
 
       {/* 05 — Onde estamos e visitas */}
       <section className="relative isolate overflow-hidden bg-surface-tint py-20 sm:py-24">
-        <Ilustracao
-          nome="libelula"
-          className="absolute right-[5%] top-10 -z-10 hidden w-14 xl:block"
-        />
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
           <motion.figure
             variants={fadeUp}

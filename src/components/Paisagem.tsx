@@ -86,19 +86,28 @@ const plantasHome: NoChao[] = [
   { nome: "arbusto", centro: 1395, chao: 154, largura: 88 },
 ];
 
+// O céu começa em y=30 (ver o viewBox abaixo); os bichinhos voam logo abaixo disso.
 const ceuHome: NoCeu[] = [
-  { nome: "borboleta", x: 330, y: 40, largura: 46 },
-  { nome: "passarinho", x: 1010, y: 36, largura: 62 },
+  { nome: "borboleta", x: 330, y: 60, largura: 36 },
+  { nome: "passarinho", x: 1010, y: 50, largura: 48 },
 ];
+
+/**
+ * Desenhos do chão a 75% da largura da lista acima, como no rodapé (pedido de 23/11/2026).
+ * As posições continuam as mesmas.
+ */
+const ESCALA_HOME = 0.75;
 
 /**
  * Faixa de paisagem da Home: colina, árvores, flores e bichinhos.
  * O chão tem a cor da seção seguinte, para a paisagem "virar" o fundo dela.
+ * O viewBox corta os 30 de cima, que eram só céu. No celular, os 105 px de altura
+ * mínima mostram a mesma parte da largura de antes.
  */
 export function PaisagemHome() {
   return (
     <div aria-hidden="true" className="pointer-events-none bg-background">
-      <Quadro viewBox="0 0 1440 240" ancora="xMaxYMax" className="min-h-[120px]">
+      <Quadro viewBox="0 30 1440 210" ancora="xMaxYMax" className="min-h-[105px]">
         <path d={`${CHAO_HOME} L1440,240 L0,240 Z`} className="fill-surface-tint" />
         {/* O fundo da colina é quase branco; a linha marca onde fica o chão. */}
         <path
@@ -110,7 +119,7 @@ export function PaisagemHome() {
         />
         <TracoRastro d="M640,140 C700,170 770,150 780,110 C790,72 740,70 742,100 C744,132 830,128 900,92 C940,72 975,66 1004,70" />
         {plantasHome.map((p, i) => (
-          <DesenhoNoChao key={i} {...p} />
+          <DesenhoNoChao key={i} {...p} largura={p.largura * ESCALA_HOME} />
         ))}
         {ceuHome.map((p) => (
           <DesenhoNoCeu key={p.nome} {...p} />
@@ -154,26 +163,35 @@ const naColinaDaFrente: NoChao[] = [
   { nome: "caracol", centro: 820, chao: 262, largura: 60 },
 ];
 
+// O céu começa em y=60 (ver o viewBox abaixo); os bichinhos voam logo abaixo disso.
 const ceuRodape: NoCeu[] = [
-  { nome: "borboleta", x: 380, y: 64, largura: 44 },
-  { nome: "abelha", x: 1000, y: 52, largura: 58 },
+  { nome: "borboleta", x: 380, y: 96, largura: 34 },
+  { nome: "abelha", x: 1000, y: 70, largura: 44 },
 ];
+
+/**
+ * Os desenhos do chão saem a 75% da largura das listas acima, para a paisagem pesar
+ * menos (pedido de 23/11/2026). As posições continuam as mesmas.
+ */
+const ESCALA_RODAPE = 0.75;
 
 /**
  * Paisagem que abre o rodapé de todas as páginas. Os desenhos ficam sobre o fundo
  * claro e as colinas verdes; o azul-escuro só começa embaixo, onde está o texto.
+ * O viewBox corta os 60 de cima, que eram só céu. No celular, os 124 px de altura
+ * mínima mostram até ~880 da largura, como antes.
  */
 export function PaisagemRodape() {
   return (
-    <Quadro viewBox="0 0 1440 340" ancora="xMinYMax" className="min-h-[150px] overflow-visible">
+    <Quadro viewBox="0 60 1440 280" ancora="xMinYMax" className="min-h-[124px] overflow-visible">
       <TracoRastro d="M760,150 C800,176 860,166 866,134 C872,104 832,100 836,124 C842,150 900,140 940,112 C962,96 980,88 1000,84" />
       <path d={COLINA_DE_TRAS} className="fill-brand-green-light" />
       {naColinaDeTras.map((p, i) => (
-        <DesenhoNoChao key={i} {...p} />
+        <DesenhoNoChao key={i} {...p} largura={p.largura * ESCALA_RODAPE} />
       ))}
       <path d={COLINA_DA_FRENTE} className="fill-brand-green" />
       {naColinaDaFrente.map((p, i) => (
-        <DesenhoNoChao key={i} {...p} />
+        <DesenhoNoChao key={i} {...p} largura={p.largura * ESCALA_RODAPE} />
       ))}
       <path d={INICIO_DO_RODAPE} className="fill-brand-blue-deep" />
       {ceuRodape.map((p) => (

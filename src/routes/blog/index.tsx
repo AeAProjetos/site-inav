@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 import { ArrowDown, ArrowRight } from "lucide-react";
 
 import { CartaoNewsletter } from "@/components/InscricaoNewsletter";
-import { Cena, Ilustracao } from "@/components/Ilustracao";
+import { Canteiro, Cena, Ilustracao } from "@/components/Ilustracao";
 import { PageHero } from "@/components/PageHero";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ArquivoDoBlog } from "@/components/blog/ArquivoDoBlog";
@@ -179,8 +179,13 @@ function BlogPage() {
               variants={fadeUp}
               {...revealOnScroll}
               whileHover={{ y: -3 }}
-              className="mt-5"
+              className="relative mt-5"
             >
+              {/* Margarida com abelha nascendo atrás do destaque, longe do sol do canto. */}
+              <Cena
+                nome="abelha-na-margarida"
+                className="-top-14 right-[30%] hidden w-8 xl:block"
+              />
               <Link
                 to="/blog/$slug"
                 params={{ slug: destaque.slug }}
@@ -241,7 +246,12 @@ function BlogPage() {
             />
             <div className="mt-10 grid items-start gap-8 lg:grid-cols-[0.8fr_1.2fr]">
               {fotosDoCarrossel.length > 0 && (
-                <motion.div variants={fadeUp} {...revealOnScroll}>
+                <motion.div variants={fadeUp} {...revealOnScroll} className="relative">
+                  {/* Arbusto e tulipa saindo de trás do canto de baixo das fotos. */}
+                  <Canteiro
+                    itens={["tulipa", "arbusto"]}
+                    className="-bottom-3 -left-24 lg:hidden xl:flex"
+                  />
                   <CarrosselDeFotos fotos={fotosDoCarrossel} rotulo="Fotos das turmas" />
                 </motion.div>
               )}
@@ -271,40 +281,44 @@ function BlogPage() {
               highlight="em execução"
               className="max-w-4xl"
             />
-            <motion.ul
-              variants={stagger}
-              {...revealOnScroll}
-              className="mt-10 grid gap-5 md:grid-cols-3"
-            >
-              {projetos.map((p) => (
-                <motion.li
-                  key={p.nome}
-                  variants={fadeUp}
-                  className="flex flex-col rounded-[22px] border border-border bg-card p-7 shadow-soft"
-                >
-                  <SeloStatus status={p.situacao} className="self-start" />
-                  <h3 className="mt-5 font-display text-xl font-extrabold text-brand-blue-deep">
-                    {p.nome}
-                  </h3>
-                  {p.parceiro && (
-                    <p className="mt-1 text-xs font-bold uppercase tracking-[0.14em] text-brand-blue">
-                      {p.parceiro}
-                    </p>
-                  )}
-                  {p.texto && (
-                    <p className="mt-4 text-[0.95rem] leading-relaxed text-muted-foreground">
-                      {p.texto}
-                    </p>
-                  )}
-                  {p.destaque && (
-                    // Verde escuro do pacote (#2E8F2F): o verde da marca não chega a 3:1 sobre branco.
-                    <p className="mt-auto pt-6 font-display text-2xl font-extrabold text-[#2E8F2F]">
-                      {p.destaque}
-                    </p>
-                  )}
-                </motion.li>
-              ))}
-            </motion.ul>
+            <div className="relative mt-10">
+              {/* Tulipa com borboleta espiando por trás do último projeto. */}
+              <Cena nome="borboleta-na-tulipa" className="-top-14 right-14 hidden w-7 xl:block" />
+              <motion.ul
+                variants={stagger}
+                {...revealOnScroll}
+                className="grid gap-5 md:grid-cols-3"
+              >
+                {projetos.map((p) => (
+                  <motion.li
+                    key={p.nome}
+                    variants={fadeUp}
+                    className="flex flex-col rounded-[22px] border border-border bg-card p-7 shadow-soft"
+                  >
+                    <SeloStatus status={p.situacao} className="self-start" />
+                    <h3 className="mt-5 font-display text-xl font-extrabold text-brand-blue-deep">
+                      {p.nome}
+                    </h3>
+                    {p.parceiro && (
+                      <p className="mt-1 text-xs font-bold uppercase tracking-[0.14em] text-brand-blue">
+                        {p.parceiro}
+                      </p>
+                    )}
+                    {p.texto && (
+                      <p className="mt-4 text-[0.95rem] leading-relaxed text-muted-foreground">
+                        {p.texto}
+                      </p>
+                    )}
+                    {p.destaque && (
+                      // Verde escuro do pacote (#2E8F2F): o verde da marca não chega a 3:1 sobre branco.
+                      <p className="mt-auto pt-6 font-display text-2xl font-extrabold text-[#2E8F2F]">
+                        {p.destaque}
+                      </p>
+                    )}
+                  </motion.li>
+                ))}
+              </motion.ul>
+            </div>
           </div>
         </section>
       )}
@@ -351,18 +365,22 @@ function BlogPage() {
 
           {visiveis.length > 0 ? (
             <>
-              <motion.ul
-                key={tipo ?? "todas"}
-                variants={stagger}
-                initial="hidden"
-                animate="show"
-                // 3 colunas no computador, 2 no tablet e 1 no celular (a especificação pede a troca perto de 1100 px).
-                className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-              >
-                {visiveis.map((post) => (
-                  <PostCard key={post.slug} post={post} />
-                ))}
-              </motion.ul>
+              <div className="relative mt-8">
+                {/* Margarida com joaninha nascendo atrás da última notícia da primeira linha. */}
+                <Cena nome="joaninha-na-flor" className="-top-16 right-20 hidden w-9 xl:block" />
+                <motion.ul
+                  key={tipo ?? "todas"}
+                  variants={stagger}
+                  initial="hidden"
+                  animate="show"
+                  // 3 colunas no computador, 2 no tablet e 1 no celular (a especificação pede a troca perto de 1100 px).
+                  className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+                >
+                  {visiveis.map((post) => (
+                    <PostCard key={post.slug} post={post} />
+                  ))}
+                </motion.ul>
+              </div>
               <p className="mt-8 text-center text-sm text-muted-foreground" aria-live="polite">
                 Mostrando {visiveis.length} de {filtrados.length}{" "}
                 {filtrados.length === 1 ? "notícia" : "notícias"}
@@ -415,6 +433,7 @@ function BlogPage() {
           nome="caracol"
           className="absolute right-[5%] top-10 -z-10 hidden w-12 xl:block"
         />
+        <Canteiro itens={["capim", "margarida-laranja", "lagarta"]} className="left-[3%]" />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <ArquivoDoBlog itens={arquivoDoBlog} />
         </div>

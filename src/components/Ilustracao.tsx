@@ -21,6 +21,13 @@ export const proporcoes = {
   passarinho: 92 / 104,
   sol: 1,
   tulipa: 110 / 50,
+  // Só do Bazar, da pasta ilustracoes-bazar (23/11/2026), sem os metadados.
+  "balao-conversa": 90 / 110,
+  bandeirinhas: 72 / 400,
+  etiqueta: 80 / 100,
+  livros: 100 / 120,
+  sacola: 110 / 100,
+  ursinho: 124 / 110,
 } as const;
 
 export type NomeIlustracao = keyof typeof proporcoes;
@@ -173,6 +180,10 @@ const larguraNoCanteiro: Partial<Record<NomeIlustracao, string>> = {
   "margarida-azul": "w-7",
   "margarida-laranja": "w-7",
   tulipa: "w-6",
+  etiqueta: "w-10",
+  livros: "w-16",
+  sacola: "w-12",
+  ursinho: "w-16",
 };
 
 type CanteiroProps = {

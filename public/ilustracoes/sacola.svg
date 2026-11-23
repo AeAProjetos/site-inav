@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 110" width="160" height="176"><title>Sacola de compras</title>
+<path d="M34 44 C34 8 66 8 66 44" fill="none" stroke="#004580" stroke-width="4" stroke-linecap="round"/>
+<path d="M18 36 H82 L88 98 Q88.6 104 82 104 H18 Q11.4 104 12 98 Z" fill="#F36F21" stroke="#004580" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="34" cy="44" r="2.8" fill="#004580"/><circle cx="66" cy="44" r="2.8" fill="#004580"/>
+<path d="M22 52 H78" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.25"/>
+<circle cx="40" cy="68" r="5.5" fill="#FFFFFF"/><circle cx="41" cy="68.5" r="2.8" fill="#004580"/>
+<circle cx="60" cy="68" r="5.5" fill="#FFFFFF"/><circle cx="61" cy="68.5" r="2.8" fill="#004580"/>
+<circle cx="31" cy="78" r="4" fill="#FFFFFF" opacity="0.4"/><circle cx="69" cy="78" r="4" fill="#FFFFFF" opacity="0.4"/>
+<path d="M42 80 Q50 88 58 80" fill="none" stroke="#004580" stroke-width="2.8" stroke-linecap="round"/>
+</svg>

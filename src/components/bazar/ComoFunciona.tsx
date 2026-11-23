@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 
+import { Ilustracao } from "@/components/Ilustracao";
 import { SectionHeading } from "@/components/SectionHeading";
 import { fadeUp, revealOnScroll, stagger } from "@/lib/motion-presets";
 import { site } from "@/lib/site-config";
@@ -23,7 +24,12 @@ const passos = [
 
 export function ComoFunciona() {
   return (
-    <section className="bg-surface-tint py-20 sm:py-24">
+    <section className="relative isolate overflow-hidden bg-surface-tint py-20 sm:py-24">
+      {/* Balão de conversa, como o pedido pelo WhatsApp. Última seção antes do rodapé: sem canteiro. */}
+      <Ilustracao
+        nome="balao-conversa"
+        className="absolute right-[6%] top-14 -z-10 hidden w-16 -rotate-6 xl:block"
+      />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading title="Como funciona o" highlight="bazar" />
         <motion.ol

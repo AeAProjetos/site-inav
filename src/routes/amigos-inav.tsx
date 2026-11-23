@@ -5,7 +5,7 @@ import { ArrowRight, Heart, MessageCircle } from "lucide-react";
 
 import { AmigosForm, type PerfilAmigo } from "@/components/AmigosForm";
 import { CarrosselDeLogos } from "@/components/CarrosselDeLogos";
-import { Cena, Ilustracao } from "@/components/Ilustracao";
+import { Canteiro, Cena, Ilustracao } from "@/components/Ilustracao";
 import { PageHero } from "@/components/PageHero";
 import { PixDonationCard } from "@/components/PixDonationCard";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -256,7 +256,8 @@ function AmigosInavPage() {
       </section>
 
       {/* Quem é o INAV */}
-      <section className="bg-surface-tint py-20 sm:py-24">
+      <section className="relative isolate overflow-hidden bg-surface-tint py-20 sm:py-24">
+        <Canteiro itens={["capim", "margarida-azul", "arbusto"]} className="right-[3%]" />
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
           <div>
             <SectionHeading
@@ -325,8 +326,10 @@ function AmigosInavPage() {
           <motion.div
             variants={stagger}
             {...revealOnScroll}
-            className="mt-12 grid gap-4 sm:mt-14 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4"
+            className="relative mt-12 grid gap-4 sm:mt-14 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4"
           >
+            {/* Margarida com joaninha nascendo atrás do primeiro cartão. */}
+            <Cena nome="joaninha-na-flor" className="-top-16 left-10 w-9 lg:hidden xl:block" />
             {apoios.map(({ titulo, texto, foto, alt }) => (
               <motion.article
                 key={titulo}
@@ -383,8 +386,13 @@ function AmigosInavPage() {
           <motion.div
             variants={stagger}
             {...revealOnScroll}
-            className="mx-auto mt-12 grid max-w-4xl gap-6 sm:mt-14 md:grid-cols-2"
+            className="relative mx-auto mt-12 grid max-w-4xl gap-6 sm:mt-14 md:grid-cols-2"
           >
+            {/* Árvore com passarinho espiando por trás do cartão da empresa. */}
+            <Cena
+              nome="passarinho-na-arvore"
+              className="-right-14 -top-24 w-24 lg:hidden xl:block"
+            />
             {perfisDeApoio.map((item) => (
               <motion.div
                 key={item.perfil}
@@ -421,7 +429,8 @@ function AmigosInavPage() {
       </section>
 
       {/* Como funciona */}
-      <section className="bg-background pb-12 pt-20 sm:pb-16 sm:pt-24">
+      <section className="relative isolate overflow-hidden bg-background pb-12 pt-20 sm:pb-16 sm:pt-24">
+        <Cena nome="abelha-na-margarida" className="bottom-0 right-[7%] w-8 lg:hidden xl:block" />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Passo a passo"
@@ -533,43 +542,48 @@ function AmigosInavPage() {
           <motion.div variants={fadeUp} {...revealOnScroll} className="mt-10 sm:mt-12">
             <CarrosselDeLogos apoiadores={apoiadores} rotulo="Apoiadores do INAV" />
           </motion.div>
-          <motion.div
-            variants={stagger}
-            {...revealOnScroll}
-            className="mx-auto mt-10 max-w-3xl rounded-3xl border border-border bg-surface-tint p-8 text-center sm:p-11"
-          >
-            <motion.img
-              variants={fadeUp}
-              src={SELO}
-              alt=""
-              width={84}
-              height={84}
-              loading="lazy"
-              className="mx-auto size-[5.25rem]"
-            />
-            <motion.h3
-              variants={fadeUp}
-              className="mt-5 text-xl font-bold leading-snug text-brand-blue-deep sm:text-2xl"
+          <div className="relative mx-auto mt-10 max-w-3xl">
+            {/* Tulipa com borboleta espiando por trás do convite. */}
+            <Cena nome="borboleta-na-tulipa" className="-top-14 right-12 w-7 lg:hidden xl:block" />
+            <motion.div
+              variants={stagger}
+              {...revealOnScroll}
+              className="rounded-3xl border border-border bg-surface-tint p-8 text-center sm:p-11"
             >
-              Sua marca ou seu nome também podem estar aqui.
-            </motion.h3>
-            <motion.p variants={fadeUp} className="mt-1.5 text-muted-foreground">
-              Seja um Amigo INAV.
-            </motion.p>
-            <motion.div variants={fadeUp} className="mt-6">
-              <a href="#participe" className={botaoContorno}>
-                Quero ser Amigo INAV
-              </a>
+              <motion.img
+                variants={fadeUp}
+                src={SELO}
+                alt=""
+                width={84}
+                height={84}
+                loading="lazy"
+                className="mx-auto size-[5.25rem]"
+              />
+              <motion.h3
+                variants={fadeUp}
+                className="mt-5 text-xl font-bold leading-snug text-brand-blue-deep sm:text-2xl"
+              >
+                Sua marca ou seu nome também podem estar aqui.
+              </motion.h3>
+              <motion.p variants={fadeUp} className="mt-1.5 text-muted-foreground">
+                Seja um Amigo INAV.
+              </motion.p>
+              <motion.div variants={fadeUp} className="mt-6">
+                <a href="#participe" className={botaoContorno}>
+                  Quero ser Amigo INAV
+                </a>
+              </motion.div>
+              <motion.p variants={fadeUp} className="mt-5 text-sm text-muted-foreground">
+                Quem preferir pode apoiar de forma anônima.
+              </motion.p>
             </motion.div>
-            <motion.p variants={fadeUp} className="mt-5 text-sm text-muted-foreground">
-              Quem preferir pode apoiar de forma anônima.
-            </motion.p>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* Perguntas frequentes */}
-      <section className="bg-surface-tint py-20 sm:py-24">
+      <section className="relative isolate overflow-hidden bg-surface-tint py-20 sm:py-24">
+        <Canteiro itens={["margarida-laranja", "caracol"]} className="left-[3%]" />
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Dúvidas"

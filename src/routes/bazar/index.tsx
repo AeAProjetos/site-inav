@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { MessageCircle, Search } from "lucide-react";
 
+import { Canteiro, Ilustracao } from "@/components/Ilustracao";
 import { PageHero } from "@/components/PageHero";
 import { ComoFunciona } from "@/components/bazar/ComoFunciona";
 import { ItemCard } from "@/components/bazar/ItemCard";
@@ -72,7 +73,16 @@ function BazarPage() {
         description="Encontre produtos a preços acessíveis e ajude a fortalecer as atividades do Instituto Nair Valadares."
       />
 
-      <section className="bg-background py-16 sm:py-20" aria-labelledby="titulo-vitrine">
+      <section
+        className="relative isolate overflow-hidden bg-background py-16 sm:py-20"
+        aria-labelledby="titulo-vitrine"
+      >
+        {/* Bandeirinhas de festa no alto e brinquedos no chão da vitrine, só em telas largas. */}
+        <Ilustracao
+          nome="bandeirinhas"
+          className="absolute right-[4%] top-0 -z-10 hidden w-72 xl:block"
+        />
+        <Canteiro itens={["livros", "ursinho"]} className="right-[3%]" />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2
             id="titulo-vitrine"
@@ -127,52 +137,59 @@ function BazarPage() {
             </p>
           )}
 
-          {visiveis.length > 0 ? (
-            <motion.ul
-              variants={stagger}
-              initial="hidden"
-              animate="show"
-              className="mt-4 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4"
-            >
-              {visiveis.map((item) => (
-                <ItemCard key={item.codigo} item={item} />
-              ))}
-            </motion.ul>
-          ) : itens.length > 0 ? (
-            <div className="mt-6 rounded-2xl bg-surface-tint px-6 py-12 text-center">
-              <p className="font-semibold text-brand-blue-deep">Nenhum item encontrado.</p>
-              <button
-                type="button"
-                onClick={() => {
-                  setCategoria(null);
-                  setBusca("");
-                }}
-                className="mt-4 text-sm font-bold uppercase tracking-wide text-brand-blue hover:text-brand-blue-deep"
+          {/* Sacola e etiqueta saindo de trás do canto de cima da vitrine (ou do aviso, se vazia). */}
+          <div className="relative">
+            <Canteiro
+              itens={["sacola", "etiqueta"]}
+              className="-top-10 bottom-auto right-10 lg:hidden xl:flex"
+            />
+            {visiveis.length > 0 ? (
+              <motion.ul
+                variants={stagger}
+                initial="hidden"
+                animate="show"
+                className="mt-4 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4"
               >
-                Limpar filtros
-              </button>
-            </div>
-          ) : (
-            <div className="mt-8 rounded-2xl bg-surface-tint px-6 py-14 text-center">
-              <p className="text-lg font-semibold text-brand-blue-deep">
-                {erro
-                  ? "Não conseguimos carregar os itens agora. Tente de novo em alguns minutos."
-                  : "Nenhum item no bazar neste momento."}
-              </p>
-              <p className="mx-auto mt-2 max-w-md text-muted-foreground">
-                Novos itens chegam com frequência. Se procura algo específico, fale com a equipe.
-              </p>
-              <a
-                href={whatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-green px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-white shadow-soft transition-opacity hover:opacity-90"
-              >
-                <MessageCircle className="size-4" aria-hidden="true" />
-                Falar no WhatsApp
-              </a>
-            </div>
-          )}
+                {visiveis.map((item) => (
+                  <ItemCard key={item.codigo} item={item} />
+                ))}
+              </motion.ul>
+            ) : itens.length > 0 ? (
+              <div className="mt-6 rounded-2xl bg-surface-tint px-6 py-12 text-center">
+                <p className="font-semibold text-brand-blue-deep">Nenhum item encontrado.</p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCategoria(null);
+                    setBusca("");
+                  }}
+                  className="mt-4 text-sm font-bold uppercase tracking-wide text-brand-blue hover:text-brand-blue-deep"
+                >
+                  Limpar filtros
+                </button>
+              </div>
+            ) : (
+              <div className="mt-8 rounded-2xl bg-surface-tint px-6 py-14 text-center">
+                <p className="text-lg font-semibold text-brand-blue-deep">
+                  {erro
+                    ? "Não conseguimos carregar os itens agora. Tente de novo em alguns minutos."
+                    : "Nenhum item no bazar neste momento."}
+                </p>
+                <p className="mx-auto mt-2 max-w-md text-muted-foreground">
+                  Novos itens chegam com frequência. Se procura algo específico, fale com a equipe.
+                </p>
+                <a
+                  href={whatsappLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-green px-7 py-3.5 text-sm font-bold uppercase tracking-wide text-white shadow-soft transition-opacity hover:opacity-90"
+                >
+                  <MessageCircle className="size-4" aria-hidden="true" />
+                  Falar no WhatsApp
+                </a>
+              </div>
+            )}
+          </div>
         </div>
       </section>
 

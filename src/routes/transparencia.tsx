@@ -17,7 +17,6 @@ import {
 import { PageHero } from "@/components/PageHero";
 import { SectionHeading } from "@/components/SectionHeading";
 import { FaixaDeNumeros } from "@/components/FaixaDeNumeros";
-import { Cena, Ilustracao } from "@/components/Ilustracao";
 import { Biblioteca } from "@/components/transparencia/Biblioteca";
 import { ComposicaoDosRecursos } from "@/components/transparencia/ComposicaoDosRecursos";
 import { GraficoRepasses } from "@/components/transparencia/GraficoRepasses";
@@ -317,7 +316,6 @@ function TransparenciaPage() {
         id="recursos"
         className="relative isolate overflow-hidden bg-background pb-20 pt-14 sm:pb-24 sm:pt-16"
       >
-        <Cena nome="sol-e-nuvem" className="right-[6%] top-8 w-20 lg:hidden xl:block" />
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Exercício 2025"
@@ -378,10 +376,6 @@ function TransparenciaPage() {
         id="parcerias"
         className="relative isolate overflow-hidden bg-surface-tint py-20 sm:py-24"
       >
-        <Ilustracao
-          nome="borboleta"
-          className="absolute left-[4%] top-12 -z-10 hidden w-12 -rotate-6 xl:block"
-        />
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
           <div>
             <SectionHeading
@@ -494,10 +488,6 @@ function TransparenciaPage() {
         id="governanca"
         className="relative isolate overflow-hidden bg-background py-20 sm:py-24"
       >
-        <Ilustracao
-          nome="joaninha"
-          className="absolute right-[6%] top-14 -z-10 hidden w-10 rotate-12 xl:block"
-        />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Governança"
@@ -625,10 +615,6 @@ function TransparenciaPage() {
         tabIndex={-1}
         className="relative isolate scroll-mt-20 overflow-hidden bg-background pb-20 pt-6 focus:outline-none sm:pb-24 sm:pt-8"
       >
-        <Ilustracao
-          nome="passarinho"
-          className="absolute left-[4%] top-8 -z-10 hidden w-14 xl:block"
-        />
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           {/* Cabeçalho compacto: a busca e o primeiro resultado aparecem na primeira tela. */}
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-brand-orange">
@@ -653,11 +639,6 @@ function TransparenciaPage() {
         tabIndex={-1}
         className="relative isolate scroll-mt-20 overflow-hidden bg-surface-tint py-20 focus:outline-none sm:py-24"
       >
-        <Ilustracao
-          nome="libelula"
-          className="absolute right-[6%] top-14 -z-10 hidden w-14 xl:block"
-        />
-        <Cena nome="duas-nuvens" className="left-[4%] top-16 w-32 lg:hidden xl:block" />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Certidões"
