@@ -1,6 +1,6 @@
 /**
  * Dados institucionais centralizados.
- * Substitua os valores marcados como PLACEHOLDER pelos dados oficiais do INAV.
+ * Os dados de contato e do endereço foram confirmados pelo INAV (o último em 23/11/2026).
  */
 
 /** Horário confirmado em 04/11/2026. Em duas partes para o topo do Contato. */
@@ -25,14 +25,16 @@ export const site = {
   /** Telefone fixo do cartão do CNPJ, confirmado em 18/11/2026. No Contato e no rodapé. */
   landline: "(61) 3333-1552",
   landlineTel: "+556133331552",
-  /* PLACEHOLDER — trocar pelos dados oficiais */
+  /** E-mail oficial do INAV e canal de privacidade, confirmado em 23/11/2026. */
   email: "contato@inav.org.br",
-  /** Canal de Ética, como no site antigo. Mantido na Transparência em 12/11/2026. */
+  /** Canal de Ética, como no site antigo. Os e-mails são lidos pela equipe do INAV (23/11/2026). */
   ethicsEmail: "denuncia@inav.org.br",
+  /** Encarregada pelo tratamento de dados pessoais (LGPD, art. 41), indicada em 23/11/2026. */
+  encarregadaDeDados: "Karla Valadares",
   instagram: "instituicaoinav",
-  /** Endereço e horário confirmados em 04/11/2026. */
+  /** Endereço confirmado em 04/11/2026; "Conjuntos", no plural, confirmado em 23/11/2026. */
   address: {
-    street: "QN 08A, Conjunto 04 e 05, Lotes 01 e 02",
+    street: "QN 08A, Conjuntos 04 e 05, Lotes 01 e 02",
     city: "Riacho Fundo II, Brasília",
     state: "DF",
     zip: "71880-110",
@@ -54,7 +56,8 @@ export const impactStats = [
     label: "Crianças atendidas",
     detail: "todos os dias, gratuitamente",
   },
-  { value: "25+", label: "Anos de história", detail: "de dedicação à comunidade" },
+  // 26 anos em 17/11/2026 (fundação em 2000), como em Projetos e no Blog. Atualizar a cada novembro.
+  { value: "26", label: "Anos de história", detail: "de dedicação à comunidade" },
   { value: "5", label: "Refeições diárias", detail: "nutrição balanceada e acompanhada" },
   { value: "+10.000", label: "Crianças, adolescentes e famílias", detail: "beneficiadas" },
 ] as const;

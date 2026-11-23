@@ -11,7 +11,7 @@ import { site } from "@/lib/site-config";
  * rastreamento. Versão oficial desde 10/11/2026; os artigos citados foram conferidos no texto das
  * leis no Planalto. Ao mudar o que o site coleta, atualizar esta página e a data abaixo.
  */
-const ATUALIZADA_EM = { iso: "2026-11-18", texto: "18 de novembro de 2026" };
+const ATUALIZADA_EM = { iso: "2026-11-23", texto: "23 de novembro de 2026" };
 
 const LEIS = {
   constituicao: "https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm",
@@ -198,8 +198,10 @@ function PoliticaDePrivacidade() {
             CEP {address.zip}.
           </P>
           <P>
-            Os pedidos e as dúvidas sobre dados pessoais são atendidos pela equipe do INAV pelo
-            e-mail <EmailDoInav />, que é o nosso canal de comunicação com os titulares de dados.
+            A encarregada pelo tratamento de dados pessoais (art. 41 da LGPD) é{" "}
+            {site.encarregadaDeDados}. Os pedidos e as dúvidas sobre dados pessoais chegam a ela e à
+            equipe do INAV pelo e-mail <EmailDoInav />, que é o nosso canal de comunicação com os
+            titulares de dados.
           </P>
           <P>
             Para o site funcionar, algumas empresas tratam dados em nome do INAV, como o serviço que
@@ -561,6 +563,10 @@ function PoliticaDePrivacidade() {
               Qualquer uso de dados, como coletar, guardar, consultar, compartilhar ou apagar.
             </Termo>
             <Termo nome="Controlador">Quem decide como os dados são usados. Aqui, o INAV.</Termo>
+            <Termo nome="Encarregado">
+              A pessoa indicada pelo controlador para ser o canal com os titulares e com a ANPD.
+              Aqui, {site.encarregadaDeDados}.
+            </Termo>
             <Termo nome="Operador">
               Quem trata dados em nome do controlador, como os serviços que fazem o site funcionar.
             </Termo>

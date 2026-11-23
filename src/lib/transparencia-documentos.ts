@@ -1,10 +1,11 @@
 import type { Documento } from "@/lib/transparencia";
 
 /*
- * Lista da v5 do designer (KIM, 11/11/2026), igual à planilha v6 do Drive: 70 documentos em 7
- * categorias. Em 18/11/2026 saíram o balanço e a DMPL de 2025. É a lista usada quando a planilha
- * do Drive ainda não tem as colunas novas (categoria, ano, destaque) ou não abre.
- * Links do Drive testados sem login em 12/11/2026: os 52 abrem.
+ * Lista igual à planilha v7 do Drive (73 documentos em 7 categorias, 23/11/2026). É a lista usada
+ * quando a planilha do Drive ainda não tem as colunas novas (categoria, ano, destaque) ou não abre.
+ * Em 23/11/2026 entraram os PDFs enviados pelo INAV, guardados no próprio site em
+ * public/documentos/transparencia; o balanço e a DMPL de 2025 voltaram, sem tarja (decisão do
+ * usuário); o credenciamento de 2018 foi para o Arquivo histórico, no lugar do recredenciamento de 2026.
  */
 export const documentosPadrao: Documento[] = [
   {
@@ -61,55 +62,63 @@ export const documentosPadrao: Documento[] = [
     nota: "Composição, atribuições e apuração de denúncias",
     ano: "2026",
     categoria: "Políticas e ética",
+    link: "/documentos/transparencia/regimento-comite-de-etica-e-conduta.pdf",
   },
   {
     titulo: "Política de compras",
     nota: "Três orçamentos e regularidade fiscal em toda compra",
     ano: "2026",
     categoria: "Políticas e ética",
+    link: "/documentos/transparencia/politica-de-compras.pdf",
   },
   {
     titulo: "Política de contratação e dispensa de colaboradores",
     nota: "Critérios e declarações exigidas",
     ano: "2026",
     categoria: "Políticas e ética",
+    link: "/documentos/transparencia/politica-de-contratacao-e-dispensa-de-colaboradores.pdf",
   },
   {
     titulo: "Política de gestão dos serviços terceirizados",
     nota: "Critérios, princípios e alçadas",
     ano: "2026",
     categoria: "Políticas e ética",
+    link: "/documentos/transparencia/politica-de-gestao-dos-servicos-terceirizados.pdf",
   },
   {
     titulo: "Política de comunicação institucional",
     nota: "Diretrizes e públicos estratégicos",
     ano: "2026",
     categoria: "Políticas e ética",
+    link: "/documentos/transparencia/politica-de-comunicacao-institucional.pdf",
   },
   {
     titulo: "Registro no CDCA/DF",
     nota: "Registro definitivo, válido até 27/06/2027",
     ano: "2023",
     categoria: "Certificações e registros",
+    link: "/documentos/transparencia/registro-cdca-df-2023.pdf",
   },
   {
     titulo: "Inscrição no CAS/DF nº 050/2012",
     nota: "Validade por tempo indeterminado",
     ano: "2016",
     categoria: "Certificações e registros",
+    link: "/documentos/transparencia/inscricao-cas-df-050-2012.pdf",
   },
   {
     titulo: "Título de Utilidade Pública do Distrito Federal",
     nota: "Decreto nº 24.822, de 21/07/2004",
     ano: "2004",
     categoria: "Certificações e registros",
+    link: "/documentos/transparencia/titulo-utilidade-publica-distrital-2004.pdf",
   },
   {
     titulo: "Credenciamento na Secretaria de Educação do DF",
-    nota: "Autorização para a educação infantil",
-    ano: "2018",
+    nota: "Recredenciamento de 2024 a 2033 · Portaria nº 228, DODF de 24/04/2026",
+    ano: "2026",
     categoria: "Certificações e registros",
-    link: "https://drive.google.com/file/d/1cMb74pbxpPXzSmOLPe9Cn0JYUbdWio-7/view",
+    link: "/documentos/transparencia/recredenciamento-seedf-2024-2033.pdf",
   },
   {
     titulo: "Selo Social DF 2019",
@@ -125,7 +134,12 @@ export const documentosPadrao: Documento[] = [
     categoria: "Contas e auditorias",
     destaque: 2,
   },
-  // O balanço e a DMPL de 2025 mostram CPFs: só entram em versão com tarja (INAV, 18/11/2026).
+  {
+    titulo: "Balanço patrimonial 2025",
+    nota: "Em 31/12/2025, comparado a 2024",
+    ano: "2025",
+    categoria: "Contas e auditorias",
+  },
   {
     titulo: "Demonstração do resultado 2025",
     nota: "Receitas e despesas, comparadas a 2024",
@@ -139,34 +153,45 @@ export const documentosPadrao: Documento[] = [
     categoria: "Contas e auditorias",
   },
   {
+    titulo: "Demonstração das mutações do patrimônio 2025",
+    nota: "Saldos de 2024 e 2025",
+    ano: "2025",
+    categoria: "Contas e auditorias",
+  },
+  {
     titulo: "Demonstração dos fluxos de caixa 2024",
     nota: "Exercício 2024, comparado a 2023",
     ano: "2024",
     categoria: "Contas e auditorias",
+    link: "/documentos/transparencia/demonstracao-dos-fluxos-de-caixa-2024.pdf",
   },
   {
     titulo: "Relatório de auditoria independente 2023",
     nota: "Emitido em 23/04/2024",
     ano: "2023",
     categoria: "Contas e auditorias",
+    link: "/documentos/transparencia/relatorio-de-auditoria-2023.pdf",
   },
   {
     titulo: "Relatório de auditoria independente 2022",
     nota: "Emitido em 20/04/2023",
     ano: "2022",
     categoria: "Contas e auditorias",
+    link: "/documentos/transparencia/relatorio-de-auditoria-2022.pdf",
   },
   {
     titulo: "Relatório de auditoria independente 2021",
     nota: "Emitido em 17/03/2022",
     ano: "2021",
     categoria: "Contas e auditorias",
+    link: "/documentos/transparencia/relatorio-de-auditoria-2021.pdf",
   },
   {
     titulo: "Valores recebidos por termo e por ano (2021–2026)",
     nota: "Termos de colaboração com a SEEDF",
     ano: "2026",
     categoria: "Parcerias públicas",
+    link: "/documentos/transparencia/valores-recebidos-por-termo-2021-2026.pdf",
   },
   {
     titulo: "Termo de Colaboração nº 089/2023",
@@ -442,6 +467,13 @@ export const documentosPadrao: Documento[] = [
     ano: "2018",
     categoria: "Arquivo histórico",
     link: "https://drive.google.com/file/d/17P79SqloLnQy3Af_ZcbJi6kmUlyW7zup/view",
+  },
+  {
+    titulo: "Credenciamento na Secretaria de Educação do DF (2018)",
+    nota: "Credenciamento anterior, publicado no site anterior",
+    ano: "2018",
+    categoria: "Arquivo histórico",
+    link: "https://drive.google.com/file/d/1cMb74pbxpPXzSmOLPe9Cn0JYUbdWio-7/view",
   },
   {
     titulo: "Fornecedores de bens e prestadores de serviços",

@@ -233,3 +233,13 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Carrossel de logos (Mural de apoiadores): a lista vem duplicada, então -50% fecha a volta. */
+@keyframes rolar-logos {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}

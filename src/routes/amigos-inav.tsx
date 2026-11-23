@@ -4,6 +4,7 @@ import { motion } from "motion/react";
 import { ArrowRight, Heart, MessageCircle } from "lucide-react";
 
 import { AmigosForm, type PerfilAmigo } from "@/components/AmigosForm";
+import { CarrosselDeLogos } from "@/components/CarrosselDeLogos";
 import { Cena, Ilustracao } from "@/components/Ilustracao";
 import { PageHero } from "@/components/PageHero";
 import { PixDonationCard } from "@/components/PixDonationCard";
@@ -15,6 +16,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { apoiadores } from "@/lib/apoiadores";
 import { fadeUp, revealOnScroll, stagger } from "@/lib/motion-presets";
 import { criancasAtendidas, whatsappLink } from "@/lib/site-config";
 
@@ -524,13 +526,17 @@ function AmigosInavPage() {
             eyebrow="Mural de apoiadores"
             title="Quem já"
             highlight="faz parte"
-            description="Pessoas e empresas que apoiam o INAV e autorizaram a divulgação do seu nome ou marca."
+            description="Empresas e instituições que apoiam e já apoiaram o trabalho do INAV."
             align="center"
           />
+          {/* Logos da seção "Parceiros" da página inicial do site anterior (decisão do usuário, 23/11). */}
+          <motion.div variants={fadeUp} {...revealOnScroll} className="mt-10 sm:mt-12">
+            <CarrosselDeLogos apoiadores={apoiadores} rotulo="Apoiadores do INAV" />
+          </motion.div>
           <motion.div
             variants={stagger}
             {...revealOnScroll}
-            className="mx-auto mt-10 max-w-3xl rounded-3xl border border-border bg-surface-tint p-8 text-center sm:mt-12 sm:p-11"
+            className="mx-auto mt-10 max-w-3xl rounded-3xl border border-border bg-surface-tint p-8 text-center sm:p-11"
           >
             <motion.img
               variants={fadeUp}
@@ -545,10 +551,10 @@ function AmigosInavPage() {
               variants={fadeUp}
               className="mt-5 text-xl font-bold leading-snug text-brand-blue-deep sm:text-2xl"
             >
-              Os primeiros Amigos INAV vão aparecer aqui.
+              Sua marca ou seu nome também podem estar aqui.
             </motion.h3>
             <motion.p variants={fadeUp} className="mt-1.5 text-muted-foreground">
-              Que tal ser um deles?
+              Seja um Amigo INAV.
             </motion.p>
             <motion.div variants={fadeUp} className="mt-6">
               <a href="#participe" className={botaoContorno}>
@@ -572,12 +578,7 @@ function AmigosInavPage() {
             align="center"
           />
           <motion.div variants={fadeUp} {...revealOnScroll} className="mt-10 sm:mt-12">
-            <Accordion
-              type="single"
-              collapsible
-              defaultValue="0"
-              className="grid gap-3"
-            >
+            <Accordion type="single" collapsible defaultValue="0" className="grid gap-3">
               {perguntas.map(({ pergunta, resposta }, i) => (
                 <AccordionItem
                   key={pergunta}

@@ -19,13 +19,13 @@ export const Route = createFileRoute("/quem-somos")({
       {
         name: "description",
         content:
-          "Conheça a história, a missão, a visão e os valores do Instituto Nair Valadares, OSC dedicada à educação infantil gratuita há mais de 25 anos.",
+          "Conheça a história, a missão, a visão e os valores do Instituto Nair Valadares, OSC dedicada à educação infantil gratuita há 26 anos.",
       },
       { property: "og:title", content: "Quem Somos — Instituto Nair Valadares" },
       {
         property: "og:description",
         content:
-          "Mais de 25 anos de acolhimento, nutrição e educação infantil gratuita para crianças em vulnerabilidade social.",
+          "26 anos de acolhimento, nutrição e educação infantil gratuita para crianças em vulnerabilidade social.",
       },
     ],
   }),
