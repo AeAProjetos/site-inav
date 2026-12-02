@@ -47,14 +47,23 @@ function isH3SwallowedErrorBody(body: string): boolean {
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
-    // Notícias do site anterior: 301 para o arquivo do blog (vale quando o domínio vier para cá).
+    // Endereços do site anterior: 301 para a página nova (vale quando o domínio vier para cá).
     if (request.method === "GET" || request.method === "HEAD") {
-      const destino = destinoDoEnderecoAntigo(new URL(request.url).pathname);
-      if (destino) {
+      const url = new URL(request.url);
+      const destino = destinoDoEnderecoAntigo(url.pathname);
+      // O WordPress terminava os endereços em "/" (/quem-somos/). O roteador responderia 307,
+      // temporário; o 301 diz ao Google que o endereço sem a barra é o definitivo.
+      // As barras do começo viram uma só: "//outro-site.com/" não pode virar um link externo.
+      const semBarra =
+        url.pathname.length > 1 && url.pathname.endsWith("/")
+          ? "/" + url.pathname.replace(/^\/+|\/+$/g, "") + url.search
+          : null;
+      const location = destino ?? semBarra;
+      if (location) {
         return new Response(null, {
           status: 301,
           // Endereço relativo (RFC 9110): não depende do host repassado pela Vercel.
-          headers: { location: destino },
+          headers: { location },
         });
       }
     }

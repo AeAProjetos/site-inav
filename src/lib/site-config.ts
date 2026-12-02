@@ -129,4 +129,9 @@ export const integrations = {
    */
   transparencySheetCsvUrl:
     "https://drive.google.com/uc?export=download&id=1En5pahSWJ0x09i5aICNDb9k9diL3BCeh",
+  /**
+   * Verificação do Google Search Console, copiada do site antigo (conferida em 02/12/2026).
+   * Mantida no site novo para não perder a propriedade e o histórico de buscas na troca do domínio.
+   */
+  googleSiteVerification: "KMm7zqjhphKAl0ZIv-3dE0a4WA4N2KCXLAh8lGSCnJw",
 } as const;

@@ -1,9 +1,14 @@
 /*
- * Endereços das notícias do site anterior (WordPress, inav.org.br), do pacote do Blog
- * (arquivo_2017_2023.json). Quando o domínio vier para o site novo, cada um redireciona (301)
- * para o arquivo do blog. O redirecionamento fica em src/server.ts.
+ * Endereços do site anterior (WordPress, inav.org.br). Quando o domínio vier para o site novo,
+ * cada um redireciona (301) para a página nova equivalente, para não perder quem chega pelo
+ * Google ou por um link antigo. O redirecionamento fica em src/server.ts.
+ *
+ * A lista das páginas, das notícias e das categorias saiu da API do WordPress antigo em
+ * 02/12/2026: 26 páginas, 147 notícias (88 do arquivo do blog e 59 de documentos) e 15 categorias.
  */
-const enderecos = new Set([
+
+/** Notícias do pacote do Blog (arquivo_2017_2023.json): vão para o arquivo do blog. */
+const noticias = new Set([
   "/19-de-abril-dia-dos-povos-indigenas",
   "/1a-aula-projeto-drone-a-porta-para-o-futuro",
   "/2a-campanha-doacao-cestas-basicas-do-banco-de-alimentos",
@@ -94,7 +99,115 @@ const enderecos = new Set([
   "/xi-plenarinha-regional",
 ]);
 
-/** Destino do redirecionamento, ou null se o endereço não é de uma notícia antiga. */
+/**
+ * Notícias que só publicavam um documento (termos, prestações de contas, certidões, balanços,
+ * pesquisas): vão para a biblioteca da Transparência.
+ */
+const documentos = new Set([
+  "/1o-termo-aditivo-ao-termo-de-colaboracao-no-089-2023",
+  "/1o-termo-aditivo-ao-termo-de-colaboracao-no-133-2017",
+  "/2o-termo-aditivo-ao-termo-de-colaboracao-89-2023",
+  "/2o-termo-aditivo-ao-termo-de-colaboracao-no-133-2017",
+  "/3097",
+  "/3o-termo-aditivo-ao-termo-de-colaboracao-89-2023",
+  "/3o-termo-aditivo-ao-termo-de-colaboracao-89-2023-2",
+  "/3o-termo-aditivo-ao-termo-de-colaboracao-no-133-2017",
+  "/4o-termo-aditivo-ao-termo-de-colaboracao-no-133-2017",
+  "/5o-termo-aditivo-ao-termo-de-colaboracao-no-133-2017",
+  "/apostilamento-no-01",
+  "/aprovacao-prestacao-de-contas-sedf-2009",
+  "/aprovacao-prestacao-de-contas-sedf-2010",
+  "/aprovacao-prestacao-de-contas-sedf-2011-2013",
+  "/aprovacao-prestacao-de-contas-sedf-2012",
+  "/aprovacao-prestacao-de-contas-sedf-2014",
+  "/aprovacao-prestacao-de-contas-sedf-2015-2016",
+  "/aprovacao-prestacao-de-contas-sedf-2016",
+  "/aprovacao-prestacao-de-contas-sedf-2018",
+  "/aprovacao-prestacao-de-contas-sedf-termo-133-2017",
+  "/aprovacao-prestacao-de-contas-sedf-termo-23-2017",
+  "/avaliacao-messa-brasil-sesc",
+  "/balanco-patrimonial",
+  "/calendario-escolar-2018",
+  "/cert-de-ent-beneficentes-de-assistencia-social-cebas",
+  "/certificado-de-utilidade-publica-estadual",
+  "/certificado-phomenta",
+  "/certificado-selo-social",
+  "/codigo-de-conduta-etica",
+  "/conselho-de-assistencia-social-do-df-cas",
+  "/conselho-dos-direitos-da-crianca-e-do-adolescente-cdca",
+  "/credenciamento-sedf",
+  "/demonstracao-das-mutacoes-do-patrimonio",
+  "/demonstracao-de-superavit-ou-deficit",
+  "/demonstracao-do-fluxo-de-caixa",
+  "/detalhamento-dos-valores-recebidos-referentes-ao-tc-089-2023",
+  "/detalhamento-dos-valores-recebidos-referentes-ao-tc-133-2017-2",
+  "/estatuto-inav",
+  "/fornecedores-de-bens-e-prestadores-de-servicos",
+  "/organograma",
+  "/pesquisa-de-satisfacao-2018",
+  "/pesquisa-de-satisfacao-2022",
+  "/pesquisa-de-satisfacao-realizada-pela-sedf-2017",
+  "/pesquisa-de-satisfacao-realizada-pela-sedf-2018",
+  "/pesquisa-de-satisfacao-realizada-pela-sedf-2019",
+  "/plano-de-acao-de-retorno-as-atividades-presenciais",
+  "/projeto-politico-pedagogico",
+  "/relatorio-de-atividade-2018",
+  "/relatorio-dos-auditores-independentes-sobre-as-demonstracoes-contabeis",
+  "/relatorio-sabin-crianca-e-saude",
+  "/situacao-de-prestacao-de-contas-referente-ao-termo-de-colaboracao-no-133-17",
+  "/situacao-de-prestacao-de-contas-referente-ao-termo-de-colaboracao-no-89-2023",
+  "/situacao-de-prestacao-de-contas-referente-ao-termo-de-colaboracao-no-89-2023-2",
+  "/termo-de-colaboracao-no-089-2023",
+  "/termo-de-colaboracao-no-133-2017",
+  "/termo-de-colaboracao-no-39-2018",
+  "/termo-de-fomento-no-13-2019",
+  "/transparencia-recursos-humanos",
+]);
+
+/**
+ * Páginas do site antigo que não existem no novo, cada uma com a página equivalente.
+ * As que têm o mesmo endereço no site novo (Quem Somos, Educação Infantil, Transparência,
+ * Bazar, Blog, Contato e Política de Privacidade) não entram aqui. /quer-ajudar tem rota própria.
+ */
+const paginas = new Map([
+  ["/contribuicoes", "/amigos-inav"],
+  ["/empresa-parceira", "/amigos-inav"],
+  // O site novo não oferece voluntariado (regra do INAV): quem procurava ajudar vai ao Amigos INAV.
+  ["/voluntario", "/amigos-inav"],
+  ["/etica", "/contato#etica"],
+  ["/organograma-inav", "/transparencia#governanca"],
+  ["/cardapio", "/blog#cardapio"],
+  ["/cardapio-junho-2018-11-06-2018-18-06-2018", "/blog#cardapio"],
+  ["/calendario", "/educacao-infantil"],
+  ["/agenda", "/blog"],
+  ["/videos", "/blog"],
+  ["/faq", "/contato"],
+  ["/trabalhe-conosco", "/contato"],
+  ["/entrando-na-roda", "/projetos"],
+  ["/link-sonhos-e-vidas", "/projetos"],
+  ["/termos-e-condicoes", "/politica-de-privacidade"],
+  ["/manutencao", "/"],
+  ["/confirmacao", "/"],
+  ["/4650-2", "/"],
+]);
+
+/** Categorias do blog antigo (/category/<nome>). As que não estão aqui vão para /blog. */
+const categorias = new Map([
+  ["certificacoes", "/transparencia#certidoes"],
+  ["documentos-contabeis", "/transparencia#documentos"],
+  ["fornecedores-prestadores", "/transparencia#documentos"],
+  ["informacoes-institucionais", "/transparencia#documentos"],
+  ["organograma", "/transparencia#governanca"],
+  ["parceria-cdca-df", "/transparencia#documentos"],
+  ["parceria-mesabrasil-sesc", "/transparencia#documentos"],
+  ["prestacao-de-contas", "/transparencia#documentos"],
+  ["termo", "/transparencia#parcerias"],
+  ["colaboracao", "/transparencia#parcerias"],
+  ["cardapio", "/blog#cardapio"],
+  ["calendario", "/educacao-infantil"],
+]);
+
+/** Destino do redirecionamento, ou null se o endereço não é do site antigo. */
 export function destinoDoEnderecoAntigo(pathname: string): string | null {
   let caminho: string;
   try {
@@ -103,5 +216,20 @@ export function destinoDoEnderecoAntigo(pathname: string): string | null {
     return null;
   }
   caminho = caminho.replace(/\/+$/, "").toLowerCase();
-  return enderecos.has(caminho) ? "/blog#arquivo" : null;
+
+  if (noticias.has(caminho)) return "/blog#arquivo";
+  if (documentos.has(caminho)) return "/transparencia#documentos";
+  const pagina = paginas.get(caminho);
+  if (pagina) return pagina;
+
+  const categoria = /^\/category\/([^/]+)/.exec(caminho)?.[1];
+  if (categoria) return categorias.get(categoria) ?? "/blog";
+  // Listas do WordPress: etiquetas, autores, páginas da lista de posts e o feed.
+  if (/^\/(tag|author)\//.test(caminho) || /^\/page\/\d+$/.test(caminho)) return "/blog";
+  if (caminho === "/feed" || caminho === "/comments/feed") return "/blog";
+  // PDFs que o site antigo hospedava (links do Google e de outros sites).
+  if (caminho.startsWith("/wp-content/uploads/") && caminho.endsWith(".pdf")) {
+    return "/transparencia#documentos";
+  }
+  return null;
 }
