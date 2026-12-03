@@ -59,7 +59,8 @@ export const impactStats = [
   // 26 anos em 17/11/2026 (fundação em 2000), como em Projetos e no Blog. Atualizar a cada novembro.
   { value: "26", label: "Anos de história", detail: "de dedicação à comunidade" },
   { value: "5", label: "Refeições diárias", detail: "nutrição balanceada e acompanhada" },
-  { value: "+10.000", label: "Crianças, adolescentes e famílias", detail: "beneficiadas" },
+  // "12.000" respondido pelo INAV em 01/12/2026 (I-05). Projetos e Blog citam 12.241 atendimentos desde 2002.
+  { value: "+12.000", label: "Crianças, adolescentes e famílias", detail: "beneficiadas" },
 ] as const;
 
 export const navigation = [
@@ -116,7 +117,7 @@ export const integrations = {
   amigosFormspreeEndpoint: "https://formspree.io/f/mdeeqknl",
   /**
    * CSV com os documentos de transparência: "Planilha de alimentação -
-   * Trasparencia (v5, 72 documentos).csv", no Drive do projeto (compartilhado
+   * Trasparencia (v5, 72 documentos).csv" (a v8, de 03/12/2026, entra como nova versão dele), no Drive do projeto (compartilhado
    * com qualquer pessoa com o link), desde 16/11/2026. Colunas na primeira
    * linha: titulo | nota | link | categoria | ano | destaque, separadas por
    * ";" ou "," (o Papa.parse detecta). link = URL pública do PDF no Drive;

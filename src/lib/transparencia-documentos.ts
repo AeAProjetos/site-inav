@@ -1,7 +1,8 @@
 import type { Documento } from "@/lib/transparencia";
 
 /*
- * Lista igual à planilha v7 do Drive (73 documentos em 7 categorias, 23/11/2026). É a lista usada
+ * Lista igual à planilha v8 do Drive (73 documentos em 7 categorias, 03/12/2026: a composição da
+ * diretoria de 2018 foi para o Arquivo histórico, e a atual está em Governança). É a lista usada
  * quando a planilha do Drive ainda não tem as colunas novas (categoria, ano, destaque) ou não abre.
  * Em 23/11/2026 entraram os PDFs enviados pelo INAV, guardados no próprio site em
  * public/documentos/transparencia; o balanço e a DMPL de 2025 voltaram, sem tarja (decisão do
@@ -23,10 +24,10 @@ export const documentosPadrao: Documento[] = [
     categoria: "Institucional",
   },
   {
-    titulo: "Composição da diretoria e do conselho fiscal",
-    nota: "Composição publicada em 2018",
+    titulo: "Composição da diretoria e do conselho fiscal 2018",
+    nota: "Mandato anterior. A composição atual está em Governança",
     ano: "2018",
-    categoria: "Institucional",
+    categoria: "Arquivo histórico",
     link: "https://drive.google.com/file/d/1Xz3vqrTaIUSQjX8axLlVDNhQQUhElFMz/view",
   },
   {

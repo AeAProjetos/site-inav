@@ -132,13 +132,11 @@ const calendario = [
   { quando: "Até 30 de junho", oQue: "Relatório de auditoria independente." },
 ];
 
-// Preencher quando sair o primeiro balanço do programa.
-const resumoFinanceiro = [
-  { rotulo: "Mês de referência", valor: "—" },
-  { rotulo: "Entradas", valor: "—" },
-  { rotulo: "Saídas por categoria", valor: "—" },
-  { rotulo: "Saldo final", valor: "—" },
-];
+/*
+ * O programa começa no início de 2027 (INAV, resposta ao pedido I-11, 01/12/2026). Até lá, o painel
+ * mostra o que cada resumo mensal vai trazer, sem traços no lugar dos números.
+ */
+const resumoFinanceiro = ["Mês de referência", "Entradas", "Saídas por categoria", "Saldo final"];
 
 const perguntas = [
   {
@@ -493,21 +491,21 @@ function AmigosInavPage() {
               <p className="text-sm font-bold uppercase tracking-[0.18em] text-brand-orange">
                 Resumo financeiro
               </p>
-              <dl className="mt-4">
-                {resumoFinanceiro.map(({ rotulo, valor }) => (
-                  <div
-                    key={rotulo}
-                    className="flex justify-between border-b border-border py-3 text-sm text-muted-foreground"
-                  >
-                    <dt>{rotulo}</dt>
-                    <dd className="font-bold text-brand-blue-deep">{valor}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="mt-5 text-[0.95rem] leading-relaxed text-foreground">
-                O primeiro resumo financeiro será publicado aqui até o dia 20 do mês seguinte ao
-                início das contribuições.
+              <p className="mt-4 text-[0.95rem] leading-relaxed text-foreground">
+                O programa começa no início de 2027. A partir do primeiro mês de contribuições, o
+                resumo é publicado aqui todo mês, até o dia 20 do mês seguinte.
               </p>
+              <p className="mt-5 text-sm font-bold text-brand-blue-deep">Cada resumo mostra:</p>
+              <ul className="mt-1">
+                {resumoFinanceiro.map((item) => (
+                  <li
+                    key={item}
+                    className="border-b border-border py-3 text-sm text-muted-foreground last:border-0"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
               <Link
                 to="/transparencia"
                 className="group mt-5 inline-flex items-center gap-1.5 text-sm font-bold uppercase tracking-wide text-brand-orange"

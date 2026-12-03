@@ -155,7 +155,7 @@ const instancias = [
     nome: "Conselho Fiscal",
     texto: "Acompanha a gestão financeira e emite parecer sobre as contas.",
     detalhe:
-      "Três membros titulares e um suplente, eleitos pela Assembleia Geral, com mandato de quatro anos, coincidente com o da diretoria.",
+      "Três membros titulares e suplentes, eleitos pela Assembleia Geral, com mandato de quatro anos, coincidente com o da diretoria.",
     fonte: "Estatuto, arts. 21 a 27",
   },
   {
@@ -174,6 +174,37 @@ const instancias = [
       "Colegiado interdisciplinar e independente, de caráter consultivo e educativo, previsto em regimento próprio.",
     fonte: "Regimento do Comitê de Ética e Conduta, art. 1º",
     etica: true,
+  },
+];
+
+/*
+ * Eleitos na Assembleia Geral Ordinária de 12/06/2023 (resposta ao pedido I-09, 01/12/2026).
+ * Só nomes e cargos: a ata traz documentos pessoais e não vai para o site. Atualizar em junho de 2027.
+ */
+const mandatoAtual = {
+  inicio: "19/06/2023",
+  fim: "19/06/2027",
+  fonte: "ata da Assembleia Geral Ordinária de 12/06/2023",
+};
+
+const composicaoAtual = [
+  {
+    orgao: "Diretoria",
+    membros: [
+      { cargo: "Presidente", nome: "Iara Sonia Aguiar de Aquino" },
+      { cargo: "Vice-presidente", nome: "Francisco Mauro Sousa" },
+      { cargo: "Tesoureira", nome: "Patrícia Batista Gonçalves" },
+    ],
+  },
+  {
+    orgao: "Conselho Fiscal",
+    membros: [
+      { cargo: "Titular", nome: "Stephanie Sampaio da Silva" },
+      { cargo: "Titular", nome: "Lauro Moreira Saldanha da Silva" },
+      { cargo: "Titular", nome: "Juliana Ferreira da Silva Rocha" },
+      { cargo: "Suplente", nome: "Anaíde Crisóstomo Ribeiro" },
+      { cargo: "Suplente", nome: "Maria Meire Nascimento da Costa" },
+    ],
   },
 ];
 
@@ -451,15 +482,17 @@ function TransparenciaPage() {
             >
               <p>
                 Total de 2021 a 2025: R$ 13.478.712,22. Fonte: planilha “Valores totais recebidos
-                por convênio e por período” (INAV).
+                por convênio e por período”, controle interno do INAV.
                 <br />* 2026: valor previsto, de R$ 3.091.841,16, praticamente igual ao valor anual
                 do 3º aditivo.
               </p>
+              {/* Explicação do INAV para os três valores de 2025 (resposta ao pedido I-10, 01/12/2026). */}
               <p className="border-t border-border pt-3">
-                <strong className="text-foreground">2025:</strong> R$ 2,98 milhões recebidos da
-                SEEDF, segundo a planilha. Na demonstração dos fluxos de caixa de 2025, a linha
-                “Subvenção governamental” soma R$ 3,02 milhões (91,4% de R$ 3,30 milhões). São
-                registros de documentos diferentes.
+                <strong className="text-foreground">Por que 2025 tem três valores:</strong> cada
+                documento mede uma coisa. A demonstração dos fluxos de caixa mostra o total que
+                entrou, R$ 3,02 milhões de subvenção. A demonstração do resultado mostra o que foi
+                aplicado no ano, R$ 2,91 milhões. A planilha, com R$ 2,98 milhões, é o controle
+                interno do INAV por termo e por período.
               </p>
             </GraficoRepasses>
           </motion.div>
@@ -570,6 +603,41 @@ function TransparenciaPage() {
                   </p>
                 </details>
               </article>
+            ))}
+          </motion.div>
+
+          {/* Quem ocupa a diretoria e o conselho fiscal hoje: um painel com divisórias, sem cartões. */}
+          <motion.div
+            variants={fadeUp}
+            {...revealOnScroll}
+            className="mt-8 grid gap-8 rounded-3xl border border-border bg-card p-6 shadow-soft sm:p-8 lg:grid-cols-[0.8fr_1fr_1fr] lg:gap-10"
+          >
+            <div>
+              <h3 className="text-lg font-extrabold uppercase text-brand-blue-deep">
+                Quem compõe hoje
+              </h3>
+              <p className="mt-2 leading-relaxed text-muted-foreground">
+                Mandato de {mandatoAtual.inicio} a {mandatoAtual.fim}.
+              </p>
+              <p className="mt-2 text-xs text-muted-foreground/80">Fonte: {mandatoAtual.fonte}</p>
+            </div>
+            {composicaoAtual.map((grupo) => (
+              <div key={grupo.orgao}>
+                <p className="font-display text-sm font-extrabold uppercase tracking-[0.12em] text-brand-green">
+                  {grupo.orgao}
+                </p>
+                <dl className="mt-3 divide-y divide-border border-y border-border">
+                  {grupo.membros.map((membro) => (
+                    <div
+                      key={membro.nome}
+                      className="grid gap-0.5 py-3 sm:grid-cols-[8.5rem_1fr] sm:gap-4"
+                    >
+                      <dt className="text-sm text-muted-foreground">{membro.cargo}</dt>
+                      <dd className="font-bold text-brand-blue-deep">{membro.nome}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
             ))}
           </motion.div>
 
